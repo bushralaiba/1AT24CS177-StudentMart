@@ -1,3 +1,4 @@
+import Home from "./pages/Home";
 import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -20,7 +21,7 @@ function HomeRedirect() {
 
 export default function App(){
   return <Routes>
-    <Route path="/" element={<HomeRedirect/>}/>
+<Route path="/" element={<Home/>}/>
     <Route path="/login" element={<Login/>}/>
     <Route path="/register" element={<Register/>}/>
     <Route element={<ProtectedRoute/>}>

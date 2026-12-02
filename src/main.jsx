@@ -8,6 +8,7 @@ import { CartProvider } from "./context/CartContext";
 import "./styles/global.css";
 import "./styles/dashboard.css";
 import "./styles/roles.css";
+import "./styles/aesthetic.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

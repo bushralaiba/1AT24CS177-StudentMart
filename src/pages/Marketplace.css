@@ -1,0 +1,116 @@
+/* Premium product cards */
+
+.products-grid .product-card {
+  background: #ffffff;
+  border: 1px solid #eae5f0;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.products-grid .product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(120, 80, 180, 0.15);
+}
+
+/* Premium product image display */
+
+.products-grid .product-image-wrap {
+  position: relative;
+  height: 280px;
+  width: 100%;
+  padding: 25px;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #ffffff, #f4f1f8);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.products-grid .product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 10px;
+  transition: transform 0.5s ease;
+}
+
+.products-grid .product-card:hover .product-image {
+  transform: scale(1.06);
+}
+
+/* Stock badge */
+
+.products-grid .stock-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Product details */
+
+.products-grid .product-card-content {
+  padding: 22px;
+}
+
+.products-grid .product-card-content h3 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.products-grid .product-price-row strong {
+  font-size: 24px;
+}
+
+/* Modern quantity buttons */
+
+.products-grid .product-cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.products-grid .add-cart-button {
+  flex: 1;
+  border-radius: 10px;
+  min-height: 44px;
+}
+
+.products-grid .product-quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f3eefb;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+.products-grid .quantity-btn {
+  width: 30px;
+  height: 32px;
+  border: none;
+  border-radius: 7px;
+  background: white;
+  color: #7950ce;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.products-grid .quantity-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.products-grid .quantity-number {
+  font-weight: 600;
+  min-width: 15px;
+  text-align: center;
+}

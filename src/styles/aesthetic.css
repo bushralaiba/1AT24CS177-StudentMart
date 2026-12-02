@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --primary: #795548;
+  --secondary: #b89b82;
+  --background: #faf6f0;
+  --surface: #fffdf9;
+  --text: #49362c;
+}
+
+body {
+  background: #faf6f0 !important;
+  color: #49362c;
+  font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: #49362c;
+}
+
+.dashboard-page,
+.products-page {
+  background: #faf6f0;
+}
+
+/* Aesthetic welcome banner */
+
+.dashboard-welcome {
+  background: linear-gradient(
+    120deg, #e8d5c4, #f7ede1
+  ) !important;
+  color: #49362c !important;
+  border-radius: 24px;
+  padding: 40px;
+}
+
+.dashboard-welcome h1,
+.dashboard-welcome p,
+.dashboard-welcome span {
+  color: #49362c !important;
+}
+
+/* Product cards */
+
+.products-grid .product-card {
+  background: #fffdf9;
+  border: 1px solid #e8d9ca;
+  border-radius: 24px;
+  box-shadow: 0 6px 20px #7955480d;
+  transition: all 0.3s ease;
+}
+
+.products-grid .product-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 30px #79554820;
+}
+
+.products-grid .product-image-wrap {
+  background: #f2e9df;
+  height: 290px;
+  padding: 20px;
+}
+
+.products-grid .product-image {
+  object-fit: contain;
+  border-radius: 16px;
+  mix-blend-mode: multiply;
+}
+
+.products-grid .product-category {
+  background: #efe1d2;
+  color: #795548;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.products-grid .product-card-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  color: #49362c;
+}
+
+.products-grid .product-price-row strong {
+  color: #795548;
+}
+
+/* Shopping buttons */
+
+.add-cart-button,
+.primary-action,
+.welcome-action {
+  background: #795548 !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  border: none;
+  transition: 0.3s ease;
+}
+
+.add-cart-button:hover,
+.primary-action:hover,
+.welcome-action:hover {
+  background: #543a2d !important;
+}
+
+.products-grid .product-quantity-control {
+  background: #efe4d8;
+}
+
+.products-grid .quantity-btn {
+  color: #795548;
+  background: #fffdf9;
+}
+
+/* Dashboard cards */
+
+.dashboard-stat-card {
+  background: #fffdf9 !important;
+  border: 1px solid #e8d9ca !important;
+  border-radius: 20px !important;
+}
+
+.stat-icon {
+  background: #eadaca !important;
+  color: #795548 !important;
+}
+
+/* Search and filter */
+
+.products-search,
+.category-filter select {
+  background: #fffdf9 !important;
+  border: 1px solid #ddc9b7 !important;
+  border-radius: 14px !important;
+}
+
+/* Text selection */
+
+::selection {
+  background: #dbc2ac;
+  color: #49362c;
+}
