@@ -20,7 +20,7 @@ if (admin) {
   await admin.save();
   console.log(`Admin account updated: ${email}`);
 } else {
-  admin = await User.create({
+  await User.create({
     name: process.env.ADMIN_NAME || "StudentMart Administrator",
     email,
     password: process.env.ADMIN_PASSWORD,

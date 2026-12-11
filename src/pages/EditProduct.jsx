@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Save, Upload, ImagePlus } from "lucide-react";
 import { useProducts, API_BASE } from "../context/ProductContext";
@@ -51,12 +51,8 @@ export default function EditProduct() {
   }, [id]);
 
   useEffect(() => {
-    if (!image) {
-      setPreview("");
-      return;
-    }
+    if (!image) return undefined;
     const url = URL.createObjectURL(image);
-    setPreview(url);
     return () => URL.revokeObjectURL(url);
   }, [image]);
 
@@ -193,7 +189,9 @@ export default function EditProduct() {
                 return;
               }
               setError("");
+              if (preview) URL.revokeObjectURL(preview);
               setImage(file);
+              setPreview(URL.createObjectURL(file));
             }}
           />
         </section>

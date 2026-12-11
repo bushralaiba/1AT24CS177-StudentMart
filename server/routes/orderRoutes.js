@@ -90,6 +90,9 @@ router.patch("/:id/status", protect, requireAdmin, async (req, res, next) => {
       }
     }
     order.orderStatus = req.body.orderStatus;
+    if (req.body.orderStatus === "DELIVERED") {
+      order.paymentStatus = "PAID";
+    }
     await order.save();
     res.json(order);
   } catch (error) { next(error); }

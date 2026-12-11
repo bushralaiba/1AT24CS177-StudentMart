@@ -1,5 +1,4 @@
 
-import React from "react";
 import { Link } from "react-router-dom";
 import { ShoppingCart, Plus, Minus, Trash2, ArrowLeft, Package } from "lucide-react";
 import { useCart } from "../context/CartContext";

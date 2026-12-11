@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Search, Plus, Package, Pencil, Trash2, Filter,

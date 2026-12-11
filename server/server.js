@@ -95,7 +95,8 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/admin", adminRoutes);
 
 // Error handling
-app.use((err, _req, res, _next) => {
+app.use((err, _req, res, next) => {
+  void next;
   console.error(err);
 
   if (err.name === "CastError") {

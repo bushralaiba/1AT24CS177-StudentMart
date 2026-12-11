@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import api from "../api";
 
 const AuthContext = createContext(null);
@@ -7,7 +7,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
-  const refreshUser = async () => {
+  const refreshUser = useCallback(async () => {
     try {
       const { data } = await api.get("/auth/me");
       setUser(data.user);
@@ -18,9 +18,25 @@ export function AuthProvider({ children }) {
     } finally {
       setAuthLoading(false);
     }
-  };
+  }, []);
 
-  useEffect(() => { refreshUser(); }, []);
+  useEffect(() => {
+    let active = true;
+    api
+      .get("/auth/me")
+      .then(({ data }) => {
+        if (active) setUser(data.user);
+      })
+      .catch(() => {
+        if (active) setUser(null);
+      })
+      .finally(() => {
+        if (active) setAuthLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const login = async (credentials) => {
     const { data } = await api.post("/auth/login", credentials);
@@ -35,16 +51,49 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    try { await api.post("/auth/logout"); } finally { setUser(null); }
+    try {
+      await api.post("/auth/logout");
+    } finally {
+      setUser(null);
+    }
   };
 
+  const updateProfile = async (payload) => {
+    const { data } = await api.patch("/auth/profile", payload);
+    setUser(data.user);
+    return data.user;
+  };
+
+  const toggleWishlist = async (productId) => {
+    const { data } = await api.post(`/auth/wishlist/${productId}`);
+    setUser((prev) => (prev ? { ...prev, wishlist: data.wishlist } : prev));
+    return data;
+  };
+
+  const wishlistIds = useMemo(() => {
+    return new Set((user?.wishlist || []).map(String));
+  }, [user?.wishlist]);
+
   return (
-    <AuthContext.Provider value={{ user, authLoading, login, register, logout, refreshUser }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        authLoading,
+        wishlistIds,
+        login,
+        register,
+        logout,
+        refreshUser,
+        updateProfile,
+        toggleWishlist,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const value = useContext(AuthContext);
   if (!value) throw new Error("useAuth must be used inside AuthProvider");

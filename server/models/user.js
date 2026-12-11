@@ -6,6 +6,16 @@ const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   password: { type: String, required: true, minlength: 8, select: false },
   role: { type: String, enum: ["user", "admin"], default: "user" },
+  phone: { type: String, trim: true, maxlength: 20, default: "" },
+  wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Product" }],
+  defaultAddress: {
+    fullName: { type: String, trim: true, maxlength: 80, default: "" },
+    phone: { type: String, trim: true, maxlength: 20, default: "" },
+    addressLine: { type: String, trim: true, maxlength: 200, default: "" },
+    city: { type: String, trim: true, maxlength: 80, default: "" },
+    state: { type: String, trim: true, maxlength: 80, default: "" },
+    pincode: { type: String, trim: true, maxlength: 15, default: "" },
+  },
 }, { timestamps: true });
 
 userSchema.pre("save", async function () {

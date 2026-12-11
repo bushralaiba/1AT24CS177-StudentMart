@@ -35,3 +35,7 @@ node_modules/
 .env.*
 !.env.example
 dist/
+*.zip
+.env
+.env.*
+!.env.example

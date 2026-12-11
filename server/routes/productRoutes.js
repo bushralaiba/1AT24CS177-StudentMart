@@ -6,7 +6,15 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 
 import Product from "../models/Product.js";
+import Order from "../models/Order.js";
 import { protect, requireAdmin } from "../middleware/authMiddleware.js";
+
+const parseBoolean = (val) => val === true || val === "true" || val === "1";
+const parseDiscount = (val) => {
+  const num = Number(val);
+  if (!Number.isFinite(num) || num < 0) return 0;
+  return Math.min(90, Math.round(num));
+};
 
 const router = express.Router();
 
@@ -81,6 +89,38 @@ router.get("/", async (_req, res, next) => {
   }
 });
 
+// GET product highlights derived from real order records
+router.get("/highlights", async (_req, res, next) => {
+  try {
+    const salesAgg = await Order.aggregate([
+      { $match: { orderStatus: { $ne: "CANCELLED" } } },
+      { $unwind: "$items" },
+      {
+        $group: {
+          _id: "$items.product",
+          unitsSold: { $sum: "$items.quantity" },
+          revenue: { $sum: { $multiply: ["$items.price", "$items.quantity"] } }
+        }
+      },
+      { $sort: { unitsSold: -1 } }
+    ]);
+
+    const salesByProduct = {};
+    const trendingIds = [];
+    for (const row of salesAgg) {
+      if (row._id) {
+        const id = String(row._id);
+        salesByProduct[id] = row.unitsSold;
+        trendingIds.push(id);
+      }
+    }
+
+    res.json({ trendingIds, salesByProduct });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // GET single product
 router.get("/:id", async (req, res, next) => {
   try {
@@ -106,7 +146,7 @@ router.post(
   upload.single("image"),
   async (req, res, next) => {
     try {
-      const { name, description, price, category, stock } = req.body;
+      const { name, description, price, category, stock, discountPercent, isFeatured, isEssential } = req.body;
 
       if (!name || !description || !price || !category) {
         if (req.file) deleteImage(`/uploads/${req.file.filename}`);
@@ -117,11 +157,14 @@ router.post(
       }
 
       const product = await Product.create({
-        name,
-        description,
+        name: String(name).trim(),
+        description: String(description).trim(),
         price: Number(price),
         category,
         stock: Number(stock || 0),
+        discountPercent: parseDiscount(discountPercent),
+        isFeatured: parseBoolean(isFeatured),
+        isEssential: parseBoolean(isEssential),
         imageUrl: req.file ? `/uploads/${req.file.filename}` : ""
       });
 
@@ -154,13 +197,16 @@ router.put(
         });
       }
 
-      const { name, description, price, category, stock } = req.body;
+      const { name, description, price, category, stock, discountPercent, isFeatured, isEssential } = req.body;
 
-      if (name !== undefined) product.name = name;
-      if (description !== undefined) product.description = description;
+      if (name !== undefined) product.name = String(name).trim();
+      if (description !== undefined) product.description = String(description).trim();
       if (price !== undefined) product.price = Number(price);
       if (category !== undefined) product.category = category;
       if (stock !== undefined) product.stock = Number(stock);
+      if (discountPercent !== undefined) product.discountPercent = parseDiscount(discountPercent);
+      if (isFeatured !== undefined) product.isFeatured = parseBoolean(isFeatured);
+      if (isEssential !== undefined) product.isEssential = parseBoolean(isEssential);
 
       // Replace image only when a new image is uploaded
       if (req.file) {
